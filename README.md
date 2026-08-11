@@ -1,94 +1,137 @@
-# Bluestock Mutual Fund Data Engineering & Analytics
+##Bluestock Mutual Fund Data Engineering & Analytics:
 
-## Project Overview
+#Project Overview:
 
-This project is a complete data engineering and analytics solution for analyzing Indian mutual fund data.
+The "Bluestock Mutual Fund Data Engineering & Analytics" project is an end-to-end data engineering and analytics solution designed to collect, process, analyze, and visualize Indian mutual fund data.
 
-The project focuses on collecting, cleaning, transforming, analyzing, and visualizing mutual fund information such as:
+The project combines:
 
-- Fund details
-- NAV history
-- Assets Under Management (AUM)
-- SIP inflows
-- Category-wise inflows
-- Folio counts
-- Scheme performance
-- Investor transactions
-- Portfolio holdings
-- Benchmark indicators
-- Risk and return metrics
+- Data ingestion
+- ETL processing
+- Data validation
+- Exploratory Data Analysis (EDA)
+- Mutual fund performance analysis
+- Risk analysis
+- Portfolio analytics
+- Recommendation analysis
+- Power BI dashboard development
+- Automated pipeline execution
+- Documentation and reporting
 
-The project uses Python-based ETL and analytics workflows, SQL for database operations, and Power BI for interactive dashboard development.
+The project uses Python-based data processing and analytics along with a database layer and Power BI dashboard to transform raw mutual fund data into meaningful investment insights.
 
----
 
-## Objectives
+
+##Project Objectives
 
 The main objectives of this project are:
 
-1. Build a structured mutual fund data pipeline.
-2. Load and clean multiple mutual fund datasets.
-3. Perform exploratory data analysis (EDA).
-4. Analyze mutual fund performance.
-5. Calculate risk and return metrics.
-6. Compare NAV performance with benchmarks.
-7. Analyze SIP and investor transaction trends.
-8. Build an interactive Power BI dashboard.
-9. Generate analytical reports and recommendations.
+1. Collect and ingest mutual fund datasets.
+2. Fetch live/latest NAV data using the mutual fund API.
+3. Perform data cleaning and transformation.
+4. Validate mutual fund scheme information and AMFI codes.
+5. Store processed data in a structured database.
+6. Perform Exploratory Data Analysis (EDA).
+7. Analyze mutual fund performance and risk.
+8. Calculate important investment metrics.
+9. Generate visualizations and analytical outputs.
+10. Build an interactive Power BI dashboard.
+11. Create a recommendation/scoring framework for mutual funds.
+12. Automate the complete workflow using a master Python pipeline.
 
----
+#Project Architecture:
 
-## Project Architecture
-
-The project follows the following workflow:
-
-Raw CSV Data
-      ↓
-Data Ingestion
-      ↓
-Data Cleaning & Transformation
-      ↓
-Processed Data
-      ↓
-SQLite Database
-      ↓
-SQL Analysis
-      ↓
-Python EDA & Performance Analysis
-      ↓
-Power BI Dashboard
-      ↓
-Final Report & Presentation
-
----
-
-## Project Structure
+The project follows an end-to-end data engineering workflow:
 
 ```text
-bluestock_mf_data_engineering/
+                    ┌─────────────────────┐
+                    |   Raw Data Sources  │
+                    │                     │
+                    │ • CSV Datasets      │
+                    │ • Mutual Fund API   │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   Data Ingestion    │
+                    │      & ETL          │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │ Data Cleaning &     │
+                    │ Transformation      │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   SQLite Database   │
+                    │                     │
+                    │ bluestock_mf.db     │
+                    └──────────┬──────────┘
+                               │
+                ┌──────────────┴──────────────┐
+                ▼                             ▼
+       ┌─────────────────┐          ┌──────────────────┐
+       │ EDA & Analytics │          │ Performance &    │
+       │                 │          │ Risk Analysis    │
+       └────────┬────────┘          └────────┬─────────┘
+                │                            │
+                └──────────────┬─────────────┘
+                               ▼
+                    ┌─────────────────────┐
+                    │ Analytical Outputs  │
+                    │                     │
+                    │ CSV + PNG + Reports │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   Power BI          │
+                    │   Dashboard         │
+                    └─────────────────────┘
+
+
+#Project Structure:
+
+mutual_fund_data_engineering/
 │
 ├── data/
-│   ├── processed/
-│   ├── 01_fund_master.csv
-│   ├── 02_nav_history.csv
-│   ├── 03_aum_by_fund_house.csv
-│   ├── 04_monthly_sip_inflow.csv
-│   ├── 05_category_inflows.csv
-│   ├── 06_industry_folio_count.csv
-│   ├── 07_scheme_performance.csv
-│   ├── 08_investor_transactions.csv
-│   ├── 09_portfolio_holdings.csv
-│   └── 10_benchmark_indicators.csv
+│   ├── raw/
+│   └── processed/
 │
 ├── database/
-│   ├── bluestock_mf.db
-│   ├── queries.sql
-│   └── Schema.sql
+│   └── bluestock_mf.db
+│
+├── docs/
+│   ├── Final_Report_Dhareddy_Mukesh_Reddy.pdf
+│   └── Bluestock_MF_PPT_Dhareddy_Mukesh_Reddy.pptx
 │
 ├── notebooks/
 │   ├── EDA_Analysis.ipynb
-│   ├── Advance_Analytics.ipynb
-│   └── Performance_Analysis.ipynb
+│   ├── Performance_Analytics.ipynb
+│   └── Advance_Analytics.ipynb
+│
+├── outputs/
+│   ├── age_distribution.png
+│   ├── alpha_beta.csv
+│   ├── aum_growth.png
+│   ├── benchmark_comparison_chart.png
+│   ├── category_heatmap.png
+│   ├── folio_growth.png
+│   ├── fund_scorecard.csv
+│   ├── gender_distribution.png
+│   ├── nav_correlation_matrix.png
+│   ├── nav_trend.png
+│   ├── rolling_sharpe_chart.png
+│   ├── sector_allocation.png
+│   ├── sip_boxplot_age.png
+│   ├── sip_trend.png
+│   ├── state_distribution.png
+│   ├── t30_b30_distribution.png
+│   ├── tracking_error.csv
+│   ├── var_cvar_report.csv
+│   └── live NAV CSV files
 │
 ├── scripts/
 │   ├── day1_assignment.py
@@ -96,456 +139,432 @@ bluestock_mf_data_engineering/
 │   ├── recommender.py
 │   └── run_pipeline.py
 │
-├── outputs/
-│   ├── reports/
-│   ├── charts/
-│   └── processed_files/
-│
-├── docs/
-│   ├── Final_Report.pdf
-│   └── Bluestock_MF_Presentation.pptx
+├── bluestock_mf_dashboard.pbix/
+│   └── Power BI dashboard files and screenshots
 │
 ├── README.md
 └── requirements.txt
 
-## Data Sources
+#Data Sources:
+The project uses multiple sources of mutual fund information.
+1. CSV Datasets
+The project contains multiple CSV datasets related to:
+Mutual fund schemes
+Fund master information
+Investor information
+NAV data
+Portfolio information
+Fund categories
+Performance information
+These datasets are used as the primary input for ETL and analytics.
 
-The project uses multiple mutual fund datasets.
+2. Mutual Fund API
+Latest NAV information is fetched from the Mutual Fund API.
+Example API endpoint:
+https://api.mfapi.in/mf/125497
+The project also retrieves NAV information for selected mutual fund schemes using their AMFI scheme codes.
+Selected scheme codes include:
+119551
+120503
+118632
+119092
+120841
+125497
+The retrieved API data is processed and saved as CSV output for further analysis.
 
-1. Fund Master
+# ETL Pipeline :
+The project implements an ETL workflow consisting of:
+Extract → Transform → Load
+Extract
+Data is extracted from:
+CSV files
+Mutual Fund API
+The API data contains historical/latest NAV information for selected mutual fund schemes.
 
-Contains information about mutual fund schemes such as:
+Transform:
+The transformation process includes:
+Data type validation
+Missing-value handling
+Date conversion
+Data cleaning
+Duplicate checking
+Column standardization
+NAV processing
+Data validation
+Calculation of analytical metrics
 
-AMFI code
-Scheme name
-Fund house
-Category
-Plan
-Risk category
-2. NAV History
+Load:
+Processed data is stored in:
+database/bluestock_mf.db
+Additional analytical outputs are saved in:
+outputs/
+These outputs include CSV files and visualization images.
 
-Contains historical Net Asset Value information used for:
+#Database:
+The project uses SQLite as the database layer.
+Database file:
+database/bluestock_mf.db
+The database provides structured storage for processed mutual fund data and supports downstream analytics.
 
-Return calculation
-Trend analysis
-Risk analysis
-NAV comparison
-3. AUM by Fund House
+# Exploratory Data Analysis:
+EDA is performed to understand:
+Fund distribution
+Investor demographics
+Mutual fund categories
+NAV trends
+AUM growth
+Folio growth
+SIP trends
+State-wise distribution
+Gender distribution
+Fund characteristics
+The EDA notebooks are located in:
+notebooks/EDA_Analysis.ipynb
 
-Used to analyze Assets Under Management across different fund houses.
+#Performance Analytics:
+The project performs several mutual fund performance and risk analyses.
+Performance Metrics
+The analysis includes:
+NAV trend analysis
+Benchmark comparison
+AUM growth
+Folio growth
+Alpha
+Beta
+Sharpe Ratio
+Rolling Sharpe Ratio
+Tracking Error
+Risk Analysis.
 
-4. Monthly SIP Inflow
+#Risk-related analysis includes:
+Value at Risk (VaR)
+Conditional Value at Risk (CVaR)
+Tracking Error
+Alpha
+Beta
+Rolling Sharpe Ratio
+The generated reports are stored in:
+outputs/
+Examples:
+outputs/alpha_beta.csv
+outputs/tracking_error.csv
+outputs/var_cvar_report.csv
 
-Used to analyze monthly Systematic Investment Plan inflows and identify trends.
+#Visualizations:
+The project generates several visualizations.
+Examples include:
+age_distribution.png
+aum_growth.png
+benchmark_comparison_chart.png
+category_heatmap.png
+folio_growth.png
+gender_distribution.png
+nav_correlation_matrix.png
+nav_trend.png
+rolling_sharpe_chart.png
+sector_allocation.png
+sip_boxplot_age.png
+sip_trend.png
+state_distribution.png
+t30_b30_distribution.png
+These visualizations are used for EDA, performance analysis, and dashboard development.
 
-5. Category Inflows
+# Mutual Fund Recommendation System:
+The project includes a recommendation module:
+scripts/recommender.py
+The recommendation system uses analytical metrics to generate a fund scorecard.
+Output:
+outputs/fund_scorecard.csv
+The scorecard can be used to compare mutual funds based on their performance and risk characteristics.
 
-Used to compare investment inflows across mutual fund categories.
+# Power BI Dashboard:
+A Power BI dashboard was developed to provide an interactive view of the mutual fund analysis.
+Dashboard project:
+bluestock_mf_dashboard.pbix
+The dashboard includes analytical views based on:
+Fund performance
+NAV trends
+Investor information
+Fund categories
+Risk metrics
+Performance metrics
+Portfolio-related information
+Dashboard screenshots are available inside the dashboard output directory.
 
-6. Industry Folio Count
-
-Used to analyze investor folio trends.
-
-7. Scheme Performance
-
-Contains performance-related metrics for individual schemes.
-
-8. Investor Transactions
-
-Used to analyze transaction amount, transaction type, state, age group and other investor characteristics.
-
-9. Portfolio Holdings
-
-Used to understand portfolio composition and investment allocation.
-
-10. Benchmark Indicators
-
-Used to compare mutual fund performance against benchmark indicators.
-
-Technologies Used
+#Technologies Used :
 Programming
 Python
-SQL
 Python Libraries
+The project uses Python libraries including:
 Pandas
 NumPy
 Matplotlib
 Seaborn
 Plotly
+Requests
 SciPy
 SQLAlchemy
 Database
 SQLite
-Visualization
-Microsoft Power BI
-Development Environment
-Visual Studio Code
+Analytics
 Jupyter Notebook
+Python
+Statistical analysis
+Visualization
+Power BI
+Matplotlib
+Seaborn
+Plotly
+Development Tools
+Visual Studio Code
 Git
 GitHub
-ETL Pipeline
+Python Virtual Environment
 
-The ETL pipeline consists of three major stages.
+#Installation & Setup:
+1. Clone the Repository
+Clone the project from GitHub:
+git clone <https://github.com/MUKESHREDDYDHAREDDY/mutal_fund_data_engineering.git>
+Move into the project directory:
+cd mutual_fund_data_engineering
 
-1. Extract
+2. Create a Virtual Environment
+Windows:
+python -m venv venv
+Activate the environment:
+venv\Scripts\activate
+For macOS/Linux:
+source venv/bin/activate
 
-The raw mutual fund datasets are loaded from CSV files using Python and Pandas.
+3. Install Dependencies
+Install the required Python packages:
+pip install -r requirements.txt
 
-The pipeline reads the datasets and performs initial validation including:
+#How to Run the Project:
+The project contains a master execution script:
+scripts/run_pipeline.py
+Run the complete pipeline using:
+python scripts/run_pipeline.py
+The master pipeline executes the required project scripts in sequence.
 
-Number of rows
-Number of columns
-Data types
-Missing values
-Duplicate records
-2. Transform
+Expected successful output:
+PIPELINE COMPLETED SUCCESSFULLY
+The pipeline executes:
+day1_assignment.py
+day2_assignment.py
+recommender.py
 
-The transformation stage performs data cleaning and preparation.
+#Pipeline Validation:
+The pipeline was tested successfully.
+Example execution summary:
+Execution Summary:
+day1_assignment.py: SUCCESS
+day2_assignment.py: SUCCESS
+recommender.py: SUCCESS
+This confirms that the master execution script successfully executes the project workflow.
 
-Major operations include:
+#Running the Notebooks:
+Jupyter notebooks are available in:
+notebooks/
+The main notebooks are:
+EDA Analysis
+notebooks/EDA_Analysis.ipynb
+Used for exploratory data analysis and visualization.
 
-Handling missing values
-Removing duplicate records
-Converting date columns
-Converting numerical columns
-Standardizing column names
-Validating AMFI codes
-Creating calculated fields
-Calculating returns
-Preparing data for analysis
-3. Load
+Performance Analytics:
+notebooks/Performance_Analytics.ipynb
+Used for mutual fund performance and risk analysis.
 
-The cleaned datasets are stored in processed files and loaded into the SQLite database.
+Advanced Analytics:
+notebooks/Advance_Analytics.ipynb
+Used for advanced analytical calculations and insights.
 
-The database is then used for SQL-based analysis and downstream analytics.
+To start Jupyter:
+jupyter notebook
+Open the required notebook and execute the cells sequentially.
 
-Exploratory Data Analysis
+# How to Open the Dashboard:
+The Power BI dashboard file is located in:
+bluestock_mf_dashboard.pbix/
+Open the .pbix file using:
+Microsoft Power BI Desktop
+After opening the dashboard:
+Refresh the data if required.
+Check that the data sources are available.
+Navigate through the dashboard pages.
+Use the filters and visualizations to explore the mutual fund analysis.
 
-Exploratory Data Analysis was performed to understand the structure and characteristics of the mutual fund datasets.
+# Output Files:
+The outputs/ directory contains generated analytical results.
+Important outputs include:
+Output	Purpose
+fund_scorecard.csv	Mutual fund scoring/recommendation
+alpha_beta.csv	Alpha and Beta analysis
+tracking_error.csv	Tracking error analysis
+var_cvar_report.csv	VaR and CVaR risk analysis
+nav_trend.png	NAV trend visualization
+nav_correlation_matrix.png	NAV correlation analysis
+rolling_sharpe_chart.png	Rolling Sharpe analysis
+benchmark_comparison_chart.png	Benchmark comparison
+aum_growth.png	AUM growth analysis
+folio_growth.png	Folio growth analysis
+sector_allocation.png	Sector allocation visualization
+category_heatmap.png	Category-level analysis
 
-The analysis includes:
-
-Fund house distribution
-Category distribution
-AUM analysis
-SIP inflow trends
-Category-wise inflows
-Investor transaction analysis
-NAV trends
-Performance comparison
-Risk-return analysis
-Key Dashboard Analysis
-
-The Power BI dashboard provides interactive analysis of mutual fund data.
-
-Dashboard 1 – SIP & Category Analysis
-
-The dashboard contains:
-
-SIP inflow trend
-Category inflow heatmap
-Top 5 categories by net inflow
-Year-wise comparison
-
-The analysis helps identify categories receiving higher investment inflows.
-
-Dashboard 2 – AUM & Fund Performance
-
-The dashboard contains:
-
-Total AUM
-SIP inflow
-Folios
-Number of schemes
-AUM by AMC
-Industry AUM trend
-Fund performance by fund house
-Category-wise net inflow
-
-This dashboard provides an overall view of the mutual fund industry.
-
-Dashboard 3 – Risk & Performance
-
-The dashboard includes:
-
-Return versus risk analysis
-NAV versus benchmark comparison
-Fund performance scorecard
-Category filters
-Fund house filters
-Plan filters
-
-This allows users to compare funds based on performance and risk characteristics.
-
-Dashboard 4 – Investor Transaction Analysis
-
-The dashboard includes:
-
-Transaction amount by state
-Transaction type split
-Average SIP amount by age group
-Monthly transaction volume
-State filters
-Age-group filters
-City-tier filters
-
-This dashboard helps understand investor transaction patterns.
-
-Advanced Analytics
-
-Advanced analytics were performed to evaluate mutual fund performance and risk.
-
-The analysis includes:
-
-Daily returns
-Rolling mean
-Rolling standard deviation
-Rolling Sharpe ratio
-Sharpe ratio
-Risk categorization
-Value at Risk (VaR)
-Conditional Value at Risk (CVaR)
-Benchmark comparison
-Risk Analysis
-
-The Sharpe Ratio was used to evaluate risk-adjusted performance.
-
-Funds were categorized according to their risk characteristics.
-
-The analysis also included historical:
-
-VaR
-CVaR
-
-These metrics help understand potential downside risk.
-
-Mutual Fund Recommendation
-
-A recommendation analysis was also implemented using fund-level metrics.
-
-The recommendation considers factors such as:
-
-Risk category
-Sharpe ratio
-Scheme performance
-Fund characteristics
-
-The recommender provides suitable funds based on the selected risk appetite.
-
-SQL Analysis
-
-SQL was used for structured data analysis.
-
-Examples of analysis include:
-
-Fund-wise performance
-Fund-house-wise AUM
-Category-wise inflows
-Transaction analysis
-Benchmark comparison
-Scheme-level metrics
-Aggregation and filtering
-
-The SQLite database provides a centralized storage layer for the project.
-
-Power BI Dashboard
-
-The Power BI dashboard provides interactive visualizations and filters.
-
-Users can filter information based on:
-
-Fund house
-Category
-Plan
-Year
-State
-Age group
-City tier
-
-The dashboard allows users to identify trends and compare mutual fund performance efficiently.
-
-Project Outputs
-
-The major project outputs include:
-
-Final Report
-
-Final_Report.pdf
-
-The report contains:
-
+# Project Documentation:
+The final project report is available at:
+docs/Final_Report_Dhareddy_Mukesh_Reddy.pdf
+The report covers:
 Executive Summary
 Data Sources
 ETL Design
 EDA Findings
 Performance Analysis
-Dashboard Analysis
-Limitations
-Recommendations
-Presentation
-
-Bluestock_MF_Presentation.pptx
-
-The presentation summarizes:
-
-Project objective
-Data sources
-Architecture
-EDA findings
-Performance metrics
-Dashboard analysis
-Key findings
-Recommendations
-Analytical Outputs
-
-The project also generates processed datasets, analytical results and performance reports.
-
-Key Findings
-
-The analysis provides insights into:
-
-Mutual fund category-wise investment patterns.
-SIP inflow trends over time.
-Fund-house-level AUM distribution.
-Investor transaction patterns across states.
-Differences in fund performance.
-Relationship between risk and return.
-Benchmark performance comparison.
-Category-wise net inflows.
-Investor behavior across age groups.
-Mutual fund risk-adjusted performance.
-Recommendations
-
-Based on the analysis:
-
-Investors should consider both return and risk before selecting funds.
-Risk-adjusted metrics such as Sharpe Ratio should be considered instead of return alone.
-Category-wise investment trends can help identify market preferences.
-SIP trends can be used to understand long-term investor participation.
-Benchmark comparison should be considered when evaluating fund performance.
-Investors should select schemes according to their risk appetite and investment objectives.
-Dashboard-based analysis can support faster investment research and decision-making.
-Limitations
-
-The project has some limitations:
-
-The analysis depends on the quality and completeness of the available datasets.
-Historical performance does not guarantee future returns.
-Some datasets may contain limited historical periods.
-External market factors are not fully incorporated.
-The recommendation model is based on available quantitative metrics.
-The dashboard should be used as an analytical tool and not as financial advice.
-How to Install
-
-Clone the repository:
-
-git clone <>
-
-Navigate to the project directory:
-
-cd bluestock_mf_data_engineering
-
-Create a virtual environment:
-
-python -m venv venv
-
-Activate the virtual environment on Windows:
-
-venv\Scripts\activate
-
-Install the required libraries:
-
-pip install -r requirements.txt
-How to Run
-
-Run the master pipeline:
-
-python scripts/run_pipeline.py
-
-The pipeline performs the required data processing and analysis tasks.
-
-Running Jupyter Notebooks
-
-Start Jupyter Notebook:
-
-jupyter notebook
-
-Open the notebooks located inside:
-
-notebooks/
-
-The main notebooks include:
-
-EDA_Analysis.ipynb
-Advance_Analytics.ipynb
-Performance_Analysis.ipynb
-Database
-
-The project uses SQLite for structured data storage.
-
-Database location:
-
-database/bluestock_mf.db
-
-SQL files:
-
-database/queries.sql
-database/Schema.sql
 Dashboard
+Limitations
+Recommendations
 
-The Power BI dashboard was created to provide interactive analysis of the mutual fund datasets.
+# Project Presentation:
+The project presentation is available at:
+docs/Bluestock_MF_PPT_Dhareddy_Mukesh_Reddy.pptx
+The presentation covers:
+Project Title
+Problem Statement & Objectives
+Data Sources
+Architecture
+EDA Highlights
+Performance Analysis
+Dashboard
+Key Findings
+Recommendations
+Conclusion
 
-Dashboard sections include:
+#Data Quality & Validation:
+The project includes data validation steps to improve data quality.
+Validation includes:
+Data type checks
+Missing value checks
+Duplicate checks
+AMFI code validation
+NAV validation
+Date validation
+API response validation
+The objective is to ensure that the processed data is suitable for analytics and visualization.
 
-Industry Overview
-AUM Analysis
-SIP Analysis
-Fund Performance
-Risk & Return
-Investor Transactions
-Category Analysis
-Dashboard Link
+#Automation:
+The project uses:
+scripts/run_pipeline.py
+as the master execution script.
+Instead of running every script manually, the complete workflow can be executed using:
+python scripts/run_pipeline.py
+This improves:
+Reproducibility
+Automation
+Maintainability
+Execution consistency
 
+# Key Findings:
+The project provides insights into:
+Mutual fund NAV movements
+Fund performance
+Investor behavior
+AUM growth
+Folio growth
+SIP trends
+Risk-return characteristics
+Benchmark performance
+Fund category behavior
+Portfolio characteristics
+The detailed findings are documented in the final project report.
 
-Project Deliverables:
+# Limitations:
+The project has several limitations:
+Mutual fund performance is based on historical data and does not guarantee future performance.
+API availability may affect live NAV data ingestion.
+Some datasets may contain incomplete or inconsistent records.
+Risk metrics depend on the available historical data.
+The recommendation system should not be treated as financial advice.
+Power BI Desktop may require local data-source access to refresh the dashboard.
+The analysis is intended for educational and analytical purposes.
 
-The final project deliverables are:
+# Recommendations:
+Based on the analytical workflow, the project can be further improved by:
+Automating daily NAV ingestion.
+Adding more mutual fund schemes.
+Adding additional benchmark indices.
+Implementing scheduled ETL execution.
+Deploying the dashboard to Power BI Service.
+Adding real-time monitoring.
+Improving recommendation algorithms.
+Adding machine-learning-based forecasting.
+Adding portfolio optimization.
+Adding automated data-quality alerts.
 
- Data ingestion
- Data cleaning
- ETL pipeline
- Exploratory Data Analysis
- Advanced analytics
- Risk analysis
- Performance analysis
- Power BI dashboard
- Final report
- Presentation
- README documentation
+#Future Enhancements:
+Possible future improvements include:
+1. Automated Data Pipeline
+Schedule the ETL pipeline to run automatically.
+2. Cloud Deployment
+Deploy the pipeline and database using cloud infrastructure.
+3. Real-Time NAV Updates
+Automatically retrieve the latest NAV information.
+4. Machine Learning
+Develop predictive models for:
+NAV forecasting
+Fund classification
+Risk prediction
+Investor segmentation
+5. Advanced Recommendation Engine
+Improve the recommendation system using:
+Risk-adjusted returns
+Investor risk profiles
+Historical performance
+Portfolio diversification
+6. Power BI Service
+Publish the dashboard to Power BI Service for online access.
 
-Author:
+# Code Quality:
+The project follows a modular Python structure.
+The main scripts are:
+scripts/day1_assignment.py
+scripts/day2_assignment.py
+scripts/recommender.py
+scripts/run_pipeline.py
+
+The master pipeline provides a single entry point for executing the workflow.
+
+# Git & Version Control
+The project is maintained using Git and GitHub.
+Final commit message:
+Final: Complete Bluestock MF Capstone
+Final release tag:
+v1.0
+The final repository was pushed to GitHub and the working tree was verified as clean.
+
+# Version:
+Version: 1.0
+Status: Final
+
+# Author:
 Dhareddy Mukesh Reddy
+B.Tech – Computer Science and Engineering
 
-Data Analytics / Data Engineering Project
+#Disclaimer:
+This project is developed for educational, analytical, and portfolio purposes.
+The mutual fund analysis and recommendation outputs should not be considered professional financial advice or a guarantee of future investment returns.
+Investors should conduct their own research and consult qualified financial professionals before making investment decisions.
+ 
+ #Conclusion:
+The Bluestock Mutual Fund Data Engineering & Analytics project demonstrates an end-to-end workflow covering data ingestion, ETL, database storage, exploratory analysis, performance and risk analytics, recommendation generation, visualization, Power BI dashboard development, and automated pipeline execution.
+The project provides a reproducible framework for transforming raw mutual fund data into meaningful analytical insights.
 
-Skills demonstrated:
+# Repository Version:
+v1.0 — Final: Complete Bluestock MF Capstone
 
-Python
-SQL
-Data Cleaning
-ETL
-Exploratory Data Analysis
-Statistical Analysis
-Risk Analysis
-Power BI
-Data Visualization
-SQLite
-Git & GitHub
+```text
+git clone <https://github.com/MUKESHREDDYDHAREDDY/mutal_fund_data_engineering.git>
 
-Conclusion:
 
-The Bluestock Mutual Fund Data Engineering & Analytics project demonstrates an end-to-end analytical workflow starting from raw mutual fund datasets and progressing through data ingestion, transformation, database storage, exploratory analysis, advanced analytics and business intelligence visualization.
 
-The project provides a structured approach to understanding mutual fund performance, investor behavior, asset allocation and risk-adjusted returns.
 
-The combination of Python, SQL, SQLite and Power BI demonstrates practical skills required for data analytics and data engineering workflows.
+
